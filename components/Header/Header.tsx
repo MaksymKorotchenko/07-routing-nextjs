@@ -1,7 +1,13 @@
+'use client';
+
 import Link from 'next/link';
 import css from './Header.module.css';
+import TagsMenu from '../TagsMenu/TagsMenu';
+import { useState } from 'react';
 
 export default function Header() {
+  const [isTagsOpen, setIsTagsOpen] = useState(false);
+
   return (
     <header className={css.header}>
       <Link href="/" aria-label="Home">
@@ -13,7 +19,11 @@ export default function Header() {
             <Link href="/">Home</Link>
           </li>
           <li>
-            <Link href="/notes">Notes</Link>
+            <TagsMenu
+              isOpen={isTagsOpen}
+              onEnter={() => setIsTagsOpen(true)}
+              onLeave={() => setIsTagsOpen(false)}
+            ></TagsMenu>
           </li>
         </ul>
       </nav>

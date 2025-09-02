@@ -22,13 +22,15 @@ interface NewNote {
 export const fetchNotes = async (
   searchNoteName: string,
   page: number,
-  perPage: number
+  perPage: number,
+  tag?: string
 ): Promise<NotesResponse> => {
-  const res = await axios.get<NotesResponse>('/notes', {
+  const res = await axios.get<NotesResponse>('/notes/', {
     params: {
       search: searchNoteName,
       page,
       perPage,
+      ...(tag && tag === 'All' ? {} : { tag }),
     },
   });
   return res.data;
