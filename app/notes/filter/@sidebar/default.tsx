@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import css from './SidebarNotes.module.css';
-import { TagNames } from '@/components/TagsMenu/TagsMenu';
+
+const TagNames = ['All', 'Work', 'Personal', 'Meeting', 'Shopping', 'Todo'];
 
 export default function SidebarNotes() {
   return (

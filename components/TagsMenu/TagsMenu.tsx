@@ -1,14 +1,9 @@
+'use client';
+
 import css from './TagsMenu.module.css';
 import Link from 'next/link';
 
-export const TagNames = [
-  'All',
-  'Work',
-  'Personal',
-  'Meeting',
-  'Shopping',
-  'Todo',
-];
+const TagNames = ['All', 'Work', 'Personal', 'Meeting', 'Shopping', 'Todo'];
 
 interface TagsMenuProps {
   onEnter: () => void;
@@ -26,12 +21,15 @@ export default function TagsMenu({ onEnter, onLeave, isOpen }: TagsMenuProps) {
         <ul
           onMouseEnter={onEnter}
           onMouseLeave={onLeave}
-          onClick={onLeave}
           className={css.menuList}
         >
           {TagNames.map(category => (
             <li className={css.menuItem} key={category}>
-              <Link href={`/notes/filter/${category}`} className={css.menuLink}>
+              <Link
+                onClick={onLeave}
+                href={`/notes/filter/${category}`}
+                className={css.menuLink}
+              >
                 {category}
               </Link>
             </li>
