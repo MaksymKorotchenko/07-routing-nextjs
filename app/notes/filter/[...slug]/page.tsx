@@ -17,13 +17,13 @@ export default async function App({ params }: Params) {
 
   await queryClient.prefetchQuery({
     queryKey: ['notes', { search: '', page: 1, perPage: 12, tag }],
-    queryFn: () => fetchNotes('', 1, 12, ''),
+    queryFn: () => fetchNotes('', 1, 12, tag),
   });
 
   return (
     <div>
       <HydrationBoundary state={dehydrate(queryClient)}>
-        <Notes />
+        <Notes category={tag} />
       </HydrationBoundary>
     </div>
   );

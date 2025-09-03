@@ -6,13 +6,16 @@ import NoteList from '@/components/NoteList/NoteList';
 import Pagination from '@/components/Pagination/Pagination';
 import SearchBox from '@/components/SearchBox/SearchBox';
 import { useState } from 'react';
-import { fetchNotes } from '@/lib/api';
 import { useDebouncedCallback } from 'use-debounce';
+import { fetchNotes } from '@/lib/api';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import css from './NotesPage.module.css';
-import { useParams } from 'next/navigation';
 
-export default function Notes() {
+type NotesProps = {
+  category: string;
+};
+
+export default function Notes({ category }: NotesProps) {
   const [searchNote, setSearchNote] = useState('');
   const [page, setPage] = useState(1);
   const [isOpen, setIsOpen] = useState(false);
@@ -22,12 +25,9 @@ export default function Notes() {
     setPage(1);
   }, 1000);
 
-  const { slug } = useParams<{ slug: string[] }>();
-  const tag = slug[0];
-
   const { data, isSuccess } = useQuery({
-    queryKey: ['notes', searchNote, page, tag],
-    queryFn: () => fetchNotes(searchNote, page, 12, tag),
+    queryKey: ['notes', searchNote, page, category],
+    queryFn: () => fetchNotes(searchNote, page, 12, category),
     refetchOnMount: false,
     placeholderData: keepPreviousData,
   });

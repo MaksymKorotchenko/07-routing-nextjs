@@ -26,6 +26,7 @@ export default function TagsMenu({ onEnter, onLeave, isOpen }: TagsMenuProps) {
         <ul
           onMouseEnter={onEnter}
           onMouseLeave={onLeave}
+          onClick={onLeave}
           className={css.menuList}
         >
           {TagNames.map(category => (
